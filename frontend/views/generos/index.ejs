@@ -1,0 +1,22 @@
+<!-- Espera: { generos } -->
+<h2 class="mb-3">Géneros</h2>
+
+<div class="row row-cols-2 row-cols-md-5 g-3">
+  <% if (!generos.length) { %>
+    <div class="col"><span class="text-muted">Sin géneros</span></div>
+  <% } %>
+  <% generos.forEach(g => { %>
+    <div class="col">
+      <a class="text-decoration-none" href="/generos/<%= g.id %>">
+        <div class="card h-100">
+          <% if (g.imagen) { %>
+            <img src="<%= API_BASE + g.imagen %>" class="card-img-top" style="height:140px;object-fit:cover">
+          <% } %>
+          <div class="card-body py-2">
+            <div class="fw-semibold"><%= g.nombre %></div>
+          </div>
+        </div>
+      </a>
+    </div>
+  <% }) %>
+</div>

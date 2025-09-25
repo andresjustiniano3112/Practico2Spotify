@@ -1,0 +1,33 @@
+<!-- Espera: { album, canciones } -->
+<div class="d-flex align-items-center gap-3 mb-3">
+  <% if (album?.imagen) { %>
+    <img src="<%= API_BASE + album.imagen %>" style="width:96px;height:96px;object-fit:cover;border-radius:1rem">
+  <% } %>
+  <div>
+    <h2 class="mb-0"><%= album?.nombre || 'Álbum' %></h2>
+    <div class="text-muted">
+      <%= album?.artista?.nombre ? ('de ' + album.artista.nombre) : '' %>
+    </div>
+  </div>
+</div>
+
+<h5 class="mb-2">Canciones</h5>
+<ul class="list-group">
+  <% if (!canciones.length) { %>
+    <li class="list-group-item text-muted">Este álbum no tiene canciones aún</li>
+  <% } %>
+  <% canciones.forEach(c => { %>
+    <li class="list-group-item d-flex align-items-center gap-2">
+      <% if (c.imagen) { %>
+        <img src="<%= API_BASE + c.imagen %>" style="width:48px;height:48px;object-fit:cover;border-radius:.5rem">
+      <% } %>
+      <div class="me-auto">
+        <div class="fw-semibold"><%= c.nombre %></div>
+        <div class="text-muted small"><%= album?.nombre || '' %> — <%= album?.artista?.nombre || '' %></div>
+      </div>
+      <% if (c.archivo) { %>
+        <audio controls src="<%= API_BASE + c.archivo %>"></audio>
+      <% } %>
+    </li>
+  <% }) %>
+</ul>

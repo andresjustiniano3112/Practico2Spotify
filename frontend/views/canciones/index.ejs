@@ -1,0 +1,22 @@
+<!-- Espera: { canciones } -->
+<h2 class="mb-3">Canciones</h2>
+
+<ul class="list-group">
+  <% if (!canciones.length) { %>
+    <li class="list-group-item text-muted">Sin canciones</li>
+  <% } %>
+  <% canciones.forEach(c => { %>
+    <li class="list-group-item d-flex align-items-center gap-2">
+      <% if (c.imagen) { %>
+        <img src="<%= API_BASE + c.imagen %>" style="width:44px;height:44px;object-fit:cover;border-radius:.5rem">
+      <% } %>
+      <div class="me-auto">
+        <div class="fw-semibold"><%= c.nombre %></div>
+        <div class="text-muted small"><%= c.album?.nombre || '' %> — <%= c.album?.artista?.nombre || '' %></div>
+      </div>
+      <% if (c.archivo) { %>
+        <audio controls src="<%= API_BASE + c.archivo %>"></audio>
+      <% } %>
+    </li>
+  <% }) %>
+</ul>

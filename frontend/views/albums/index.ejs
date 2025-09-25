@@ -1,0 +1,21 @@
+<!-- Espera: { albums } -->
+<h2 class="mb-3">Álbums</h2>
+
+<div class="row row-cols-2 row-cols-md-4 g-3">
+  <% if (!albums.length) { %>
+    <div class="col"><span class="text-muted">Sin álbums</span></div>
+  <% } %>
+  <% albums.forEach(alb => { %>
+    <div class="col">
+      <div class="card h-100">
+        <% if (alb.imagen) { %>
+          <img src="<%= API_BASE + alb.imagen %>" class="card-img-top" style="height:160px;object-fit:cover">
+        <% } %>
+        <div class="card-body py-2">
+          <div class="fw-semibold"><%= alb.nombre %></div>
+          <div class="text-muted small"><%= alb.artista?.nombre || '' %></div>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>

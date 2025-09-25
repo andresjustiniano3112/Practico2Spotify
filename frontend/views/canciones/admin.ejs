@@ -1,0 +1,118 @@
+<h3>Admin · Canciones</h3>
+
+<div class="row g-3">
+  <!-- Crear -->
+  <div class="col-lg-6">
+    <div class="card"><div class="card-body">
+      <h5>Crear canción</h5>
+      <form action="/admin/canciones" method="post" enctype="multipart/form-data" class="vstack gap-2">
+        <input class="form-control" name="nombre" placeholder="Nombre" required />
+        <select class="form-select" name="albumId" required>
+          <option value="">-- Seleccionar álbum --</option>
+          <% albums.forEach(a => { %>
+            <option value="<%= a.id %>"><%= a.nombre %> — <%= a.artista?.nombre || "" %></option>
+          <% }) %>
+        </select>
+
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label small mb-1">Archivo de audio (mp3)</label>
+            <input class="form-control" type="file" name="archivo" accept="audio/*" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small mb-1">Imagen</label>
+            <input class="form-control" type="file" name="imagen" accept="image/*" required />
+          </div>
+        </div>
+
+        <button class="btn btn-primary">Guardar</button>
+      </form>
+    </div></div>
+  </div>
+
+  <!-- Listado -->
+  <div class="col-lg-6">
+    <div class="card"><div class="card-body">
+      <h5>Listado</h5>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Img</th><th>Título</th><th>Álbum</th><th>Artista</th><th>Play</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!canciones.length) { %>
+              <tr><td colspan="6" class="text-muted">Sin registros</td></tr>
+            <% } %>
+
+            <% canciones.forEach(c => { const selAlb = (typeof c.albumId !== 'undefined') ? c.albumId : (c.album?.id); %>
+              <tr>
+                <td><% if (c.imagen) { %><img class="thumb" src="<%= API_BASE + c.imagen %>"><% } %></td>
+                <td><%= c.nombre %></td>
+                <td><%= c.album?.nombre || "" %></td>
+                <td><%= c.album?.artista?.nombre || "" %></td>
+                <td><% if (c.archivo) { %><audio controls src="<%= API_BASE + c.archivo %>"></audio><% } %></td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editSong<%= c.id %>">Editar</button>
+                  <form action="/admin/canciones/<%= c.id %>/delete" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar canción?')">
+                    <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+
+              <!-- Modal edición -->
+              <div class="modal fade" id="editSong<%= c.id %>" tabindex="-1">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <form action="/admin/canciones/<%= c.id %>/update" method="post" enctype="multipart/form-data">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Editar canción</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                      </div>
+
+                      <div class="modal-body vstack gap-2">
+                        <input class="form-control" name="nombre" value="<%= c.nombre %>" required />
+
+                        <select class="form-select" name="albumId" required>
+                          <% albums.forEach(a => { %>
+                            <option value="<%= a.id %>" <%= selAlb === a.id ? "selected" : "" %>>
+                              <%= a.nombre %> — <%= a.artista?.nombre || "" %>
+                            </option>
+                          <% }) %>
+                        </select>
+
+                        <div class="row g-2">
+                          <div class="col-md-6">
+                            <label class="form-label small mb-1">Reemplazar audio</label>
+                            <input class="form-control" type="file" name="archivo" accept="audio/*" />
+                            <% if (c.archivo) { %>
+                              <audio class="mt-2 w-100" controls src="<%= API_BASE + c.archivo %>"></audio>
+                            <% } %>
+                          </div>
+                          <div class="col-md-6">
+                            <label class="form-label small mb-1">Reemplazar imagen</label>
+                            <input class="form-control" type="file" name="imagen" accept="image/*" />
+                            <% if (c.imagen) { %>
+                              <img class="mt-2" src="<%= API_BASE + c.imagen %>" style="width:56px;height:56px;object-fit:cover;border-radius:.5rem">
+                            <% } %>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button class="btn btn-primary">Guardar cambios</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+</div>

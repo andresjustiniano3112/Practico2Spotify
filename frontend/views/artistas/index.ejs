@@ -1,0 +1,25 @@
+<!-- Espera: { artistas } -->
+<h2 class="mb-3">Artistas</h2>
+
+<div class="row row-cols-2 row-cols-md-4 g-3">
+  <% if (!artistas.length) { %>
+    <div class="col"><span class="text-muted">Sin artistas</span></div>
+  <% } %>
+  <% artistas.forEach(a => { %>
+    <div class="col">
+      <a class="text-decoration-none" href="/artistas/<%= a.id %>">
+        <div class="card h-100">
+          <% if (a.imagen) { %>
+            <img src="<%= API_BASE + a.imagen %>" class="card-img-top" style="height:160px;object-fit:cover">
+          <% } %>
+          <div class="card-body py-3">
+            <h6 class="card-title mb-1"><%= a.nombre %></h6>
+            <div class="small text-muted">
+              <%= (a.generos || []).map(g => g.nombre).join(", ") %>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  <% }) %>
+</div>
